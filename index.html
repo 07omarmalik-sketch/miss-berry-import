@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MISS BERRY IMPORT - IMPORT FROM CHINA TO GHANA</title>
+<link rel="icon" href="miss-berry-favicon.ico" type="image/x-icon">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f6f6f6}
+.topbar{background:#000;color:#fff;text-align:center;padding:8px;font-size:13px}
+header{background:#ff6a00;padding:15px 20px;display:flex;align-items:center;gap:20px;flex-wrap:wrap;position:sticky;top:0;z-index:100}
+.brand{display:flex;align-items:center;gap:12px;flex-shrink:0}
+.brand-image{width:68px;height:68px;object-fit:contain;object-position:center;flex-shrink:0;border-radius:10px}
+.logo{color:#fff;font-size:28px;font-weight:900;letter-spacing:1px}
+.logo span{color:#000;background:#fff;padding:2px 8px;border-radius:6px}
+.search{flex:1;display:flex;background:#fff;border-radius:30px;overflow:hidden;max-width:600px}
+.search input{flex:1;border:none;padding:13px 18px;outline:none;font-size:15px}
+.search button{background:#000;color:#fff;border:none;padding:0 22px;cursor:pointer;font-weight:bold}
+.nav{display:flex;gap:18px;color:#fff;font-weight:bold;cursor:pointer}
+.nav span:hover{text-decoration:underline}
+.hero{position:relative;min-height:390px;margin:20px;border-radius:20px;overflow:hidden;background:linear-gradient(120deg,var(--hero-start,#17100b),var(--hero-middle,#692900) 58%,var(--hero-end,#ff7b18));color:#fff;padding:34px clamp(22px,5vw,68px);display:flex;justify-content:space-between;align-items:center;gap:24px}
+.hero-copy{position:relative;z-index:1;flex:1;max-width:530px}
+.hero-kicker{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);padding:7px 12px;border-radius:30px;font-size:12px;font-weight:bold;text-transform:uppercase;letter-spacing:1px}
+.hero h1{font-size:clamp(28px,4vw,46px);line-height:1.08;margin:14px 0 10px}
+.hero p{margin:10px 0;font-size:16px;color:#ffe8d6}
+.hero-price{font-size:22px;font-weight:900;margin:15px 0}
+.hero-price del{color:#ffd1ae;font-size:15px;margin-left:8px}
+.hero-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.hero button{border:0;padding:12px 19px;border-radius:30px;font-weight:bold;cursor:pointer;font-size:15px}
+.hero-shop{background:#fff;color:#16100c}
+.hero-add{background:#000;color:#fff}
+.hero-image-button{position:relative;display:block;width:min(46%,500px);height:320px;border:0;border-radius:18px;background:rgba(255,255,255,.12);cursor:pointer;overflow:hidden}
+.hero-image-button img{width:100%;height:100%;object-fit:contain;padding:16px;transition:opacity .2s,transform .3s}
+.hero-image-button:hover img{transform:scale(1.04)}
+@keyframes featuredSlideIn{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:translateX(0)}}
+.hero-copy.carousel-enter{animation:featuredSlideIn .35s ease both}
+.hero-image-button img.carousel-enter{animation:featuredSlideIn .45s ease both}
+.carousel-controls{display:flex;align-items:center;gap:12px;margin-top:22px}
+.carousel-controls button{width:38px;height:38px;padding:0;background:rgba(0,0,0,.45);color:#fff;font-size:23px}
+.carousel-count{min-width:50px;text-align:center;font-size:13px;font-weight:bold}
+.categories{display:flex;gap:12px;padding:18px 20px;overflow-x:auto}
+.cat{background:#fff;padding:12px 18px;border-radius:30px;white-space:nowrap;cursor:pointer;font-weight:bold;border:2px solid #eee}
+.cat.active{background:#ff6a00;color:#fff;border-color:#ff6a00}
+.section{padding:5px 20px 30px}
+.section h2{margin:15px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.08);transition:.2s}
+.card:hover{transform:translateY(-3px)}
+.card.featured-target{outline:3px solid #ff6a00;outline-offset:2px;box-shadow:0 0 0 6px rgba(255,106,0,.18),0 8px 24px rgba(0,0,0,.16)}
+.product-open{display:block;width:100%;border:0;background:transparent;color:inherit;text-align:left;cursor:pointer}
+.product-open:focus-visible{outline:3px solid #ff6a00;outline-offset:-3px}
+.card img{width:100%;height:180px;object-fit:cover}
+.card-body{padding:13px}
+.badge{background:#ff2d55;color:#fff;font-size:11px;padding:3px 7px;border-radius:4px;font-weight:bold}
+.card-body h3{font-size:15px;margin:8px 0;height:38px;overflow:hidden}
+.price{color:#ff6a00;font-size:20px;font-weight:900}
+.old{color:#999;text-decoration:line-through;font-size:13px;margin-left:5px}
+.stars{color:#ffb400;font-size:13px;margin:5px 0}
+.add{width:100%;background:#ff6a00;color:#fff;border:none;padding:11px;border-radius:8px;font-weight:bold;cursor:pointer;margin-top:8px}
+.add:hover{background:#e65c00}
+.cart-btn{position:fixed;bottom:20px;right:20px;background:#000;color:#fff;border:none;padding:15px 22px;border-radius:30px;font-size:16px;font-weight:bold;cursor:pointer;z-index:200;box-shadow:0 5px 20px rgba(0,0,0,.3)}
+.whatsapp-btn{position:fixed;bottom:84px;right:20px;background:#25d366;color:#fff;text-decoration:none;padding:13px 18px;border-radius:30px;font-size:15px;font-weight:bold;z-index:200;box-shadow:0 5px 20px rgba(0,0,0,.25)}
+.cart-panel{position:fixed;top:0;right:-400px;width:380px;max-width:95vw;height:100%;background:#fff;z-index:300;transition:.3s;padding:20px;overflow-y:auto;box-shadow:-5px 0 20px rgba(0,0,0,.2)}
+.cart-panel.open{right:0}
+.cart-item{display:flex;gap:10px;margin:12px 0;border-bottom:1px solid #eee;padding-bottom:12px}
+.cart-item img{width:70px;height:70px;object-fit:cover;border-radius:8px}
+.checkout{background:#ff6a00;color:#fff;border:none;width:100%;padding:14px;border-radius:10px;font-weight:bold;font-size:16px;cursor:pointer;margin-top:15px}
+.product-viewer{position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:400;display:none;align-items:center;justify-content:center;padding:20px}
+.product-viewer.open{display:flex}
+.viewer-dialog{position:relative;background:#fff;width:min(760px,100%);max-height:92vh;overflow-y:auto;border-radius:16px;padding:20px}
+.viewer-close{position:absolute;top:12px;right:12px;z-index:1;border:0;border-radius:50%;width:42px;height:42px;background:#000;color:#fff;font-size:24px;cursor:pointer}
+.viewer-stage{position:relative;background:#f4f4f4;border-radius:12px;overflow:hidden;touch-action:pan-y}
+.viewer-stage img{display:block;width:100%;height:min(60vh,520px);object-fit:contain}
+.viewer-arrow{position:absolute;top:50%;transform:translateY(-50%);border:0;border-radius:50%;width:44px;height:44px;background:rgba(0,0,0,.75);color:#fff;font-size:25px;cursor:pointer}
+.viewer-arrow:disabled{display:none}
+.viewer-prev{left:12px}
+.viewer-next{right:12px}
+.viewer-caption{padding:16px 2px 4px}
+.viewer-caption h2{font-size:20px;padding-right:35px}
+.viewer-caption p{margin-top:8px;color:#666;font-size:14px}
+.viewer-count{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.72);color:#fff;border-radius:20px;padding:5px 12px;font-size:13px}
+input,select,textarea{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:8px}
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px;padding:0 20px 30px}
+.service{background:#fff;padding:20px;border-radius:14px;text-align:center}
+footer{background:#000;color:#fff;padding:30px 20px;text-align:center}
+footer p{margin:6px 0;color:#ccc}
+@media(max-width:600px){
+  body{padding-bottom:86px}
+  .topbar{font-size:11px;padding:7px 8px}
+  header{padding:12px;gap:12px;flex-direction:column;align-items:stretch}
+  .brand{width:100%;justify-content:center}
+  .brand-image{width:58px;height:58px}
+  .logo{font-size:22px;text-align:center}
+  .search{width:100%;max-width:none;min-height:44px}
+  .search input{min-width:0;padding:11px 13px;font-size:16px}
+  .search button{padding:0 16px}
+  .nav{width:100%;justify-content:space-around;gap:8px;font-size:14px}
+  .nav span{padding:8px 4px}
+  .hero{min-height:0;margin:12px;padding:22px 16px;flex-direction:column-reverse;gap:16px;text-align:center;border-radius:16px}
+  .hero-copy{width:100%}
+  .hero h1{font-size:28px}
+  .hero p{font-size:15px;line-height:1.45}
+  .hero-actions{justify-content:center}
+  .hero button{min-height:44px}
+  .hero-image-button{width:100%;height:clamp(190px,58vw,270px)}
+  .carousel-controls{justify-content:center;margin-top:16px}
+  .categories{gap:8px;padding:14px 12px}
+  .cat{padding:10px 14px;font-size:14px}
+  .section{padding:4px 12px 24px}
+  .section h2{font-size:20px;margin:12px 0}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .card img{height:clamp(115px,36vw,155px)}
+  .card-body{padding:10px}
+  .card-body h3{font-size:13px;line-height:1.35;height:52px;margin:7px 0;overflow:hidden}
+  .badge{font-size:10px}
+  .price{font-size:17px}
+  .old{font-size:11px;margin-left:3px}
+  .stars{font-size:11px}
+  .add{min-height:42px;padding:9px 5px;font-size:13px}
+  .services{grid-template-columns:1fr;gap:10px;padding:0 12px 24px}
+  .service{padding:17px}
+  footer{padding:24px 14px 32px}
+  footer h2{font-size:20px}
+  .cart-btn,.whatsapp-btn{position:fixed;bottom:calc(12px + env(safe-area-inset-bottom));z-index:200;text-align:center}
+  .cart-btn{left:12px;right:auto;width:calc(58% - 16px);padding:14px 8px;font-size:14px}
+  .whatsapp-btn{left:auto;right:12px;width:calc(42% - 8px);padding:14px 8px;font-size:14px}
+  .cart-panel{right:-100%;width:100%;max-width:100vw;padding:16px;height:100dvh;padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+  .cart-panel h2{font-size:21px}
+  .cart-item img{width:60px;height:60px;flex-shrink:0}
+  .checkout{min-height:48px}
+  .product-viewer{padding:10px}
+  .viewer-dialog{padding:14px;border-radius:12px}
+  .viewer-stage img{height:55vh}
+  .viewer-arrow{width:38px;height:38px}
+}
+@media(prefers-reduced-motion:reduce){.hero-copy.carousel-enter,.hero-image-button img.carousel-enter{animation:none}}
+@media(max-width:360px){
+  .nav{font-size:12px}
+  .card-body{padding:8px}
+  .price{font-size:16px}
+  .cart-btn,.whatsapp-btn{font-size:12px}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">🚢 IMPORT FROM CHINA TO GHANA | MISS BERRY IMPORT</div>
+
+<header>
+  <div class="brand"><img class="brand-image" src="miss-berry-logo.png" alt="Miss Berry logo"><div class="logo">MISS <span>BERRY</span> IMPORT</div></div>
+  <div class="search"><input id="searchInput" placeholder="search affordable products" onkeyup="searchProducts()"><button onclick="searchProducts()">Search</button></div>
+  <div class="nav"><span onclick="filterCat('all')">Home</span><span onclick="filterCat('laptop')">Laptops</span><span onclick="filterCat('phone')">Phones</span><span onclick="filterCat('bag')">Bags</span><span onclick="filterCat('dress')">Dresses</span><span onclick="openCart()">🛒 Cart (<span id="cartCount">0</span>)</span></div>
+</header>
+
+<section class="hero" id="featuredCarousel" aria-label="Featured products">
+  <div class="hero-copy" aria-live="polite">
+    <span class="hero-kicker" id="heroCategory">Featured product</span>
+    <h1 id="heroTitle">Shop with Miss Berry</h1>
+    <p id="heroDescription">Quality products at affordable prices, imported from China to Ghana.</p>
+    <div class="hero-price" id="heroPrice"></div>
+    <div class="hero-actions">
+      <button class="hero-shop" type="button" onclick="openFeaturedProduct()">View product →</button>
+      <button class="hero-add" type="button" onclick="addFeaturedToCart()">Add to Cart 🛒</button>
+    </div>
+    <div class="carousel-controls" aria-label="Featured product controls">
+      <button type="button" aria-label="Previous featured product" onclick="changeFeaturedProduct(-1)">‹</button>
+      <span class="carousel-count" id="carouselCount" aria-live="off"></span>
+      <button type="button" aria-label="Next featured product" onclick="changeFeaturedProduct(1)">›</button>
+    </div>
+  </div>
+  <button class="hero-image-button" type="button" aria-label="Find featured product in the store" onclick="goToFeaturedProduct()">
+    <img id="heroImage" alt="" fetchpriority="high">
+  </button>
+</section>
+
+<div class="categories">
+  <div class="cat active" onclick="filterCat('all',this)">All Products</div>
+  <div class="cat" onclick="filterCat('laptop',this)">💻 Laptops</div>
+  <div class="cat" onclick="filterCat('phone',this)">📱 Mobile Phones</div>
+  <div class="cat" onclick="filterCat('accessory',this)">🎧 Accessories</div>
+  <div class="cat" onclick="filterCat('bag',this)">👜 Bags</div>
+  <div class="cat" onclick="filterCat('dress',this)">👗 Dresses</div>
+</div>
+
+<div class="section" id="products">
+  <h2>🔥 Best Sellers Today</h2>
+  <div class="grid" id="productGrid"></div>
+</div>
+
+<div class="services">
+  <div class="service"><h3>🚚 Fast Delivery</h3><p>We import products from China to Ghana and deliver to your doorstep.</p></div>
+  <div class="service"><h3>✅ Genuine Products</h3><p>100% original products with warranty. Pay securely online.</p></div>
+</div>
+
+<button class="cart-btn" onclick="openCart()">🛒 View Cart - <span id="cartTotalBtn">$0</span></button>
+<a class="whatsapp-btn" href="https://wa.me/233597239024" target="_blank" rel="noopener noreferrer">💬 WhatsApp Chat</a>
+
+<div class="cart-panel" id="cartPanel">
+  <h2>Your Cart 🛒 <span style="float:right;cursor:pointer" onclick="closeCart()">✕</span></h2>
+  <div id="cartItems"><p style="margin:15px 0;color:#888">Your cart is empty. Add products to order.</p></div>
+  <hr>
+  <h3>Total: <span id="cartTotal">$0</span></h3>
+  <p style="font-size:13px;color:#666">Delivery fee calculated at checkout</p>
+  <h3 style="margin-top:20px">Checkout - Delivery Details</h3>
+  <input placeholder="Your Full Name" id="custName">
+  <input placeholder="Phone / WhatsApp Number" id="custPhone">
+  <textarea placeholder="Delivery Address - City, Area, Building" id="custAddress"></textarea>
+  <select id="paymentMethod"><option value="whatsapp" selected>WhatsApp Payment</option><option value="cod">Cash on Delivery</option><option value="paystack">Pay Online - Paystack</option><option value="bank">Bank Transfer</option></select>
+  <button class="checkout" onclick="placeOrder()">Place Order →</button>
+  <p style="text-align:center;margin-top:10px;font-size:13px">WhatsApp: +233 59 723 9024</p>
+</div>
+
+<div class="product-viewer" id="productViewer" onclick="closeProductViewer(event)">
+  <div class="viewer-dialog" role="dialog" aria-modal="true" aria-labelledby="viewerTitle" onclick="event.stopPropagation()">
+    <button class="viewer-close" type="button" aria-label="Close product details" onclick="closeProductViewer()">×</button>
+    <div class="viewer-stage" id="viewerStage">
+      <img id="viewerImage" alt="">
+      <button class="viewer-arrow viewer-prev" id="viewerPrev" type="button" aria-label="Previous product photo" onclick="changeProductPhoto(-1)">‹</button>
+      <button class="viewer-arrow viewer-next" id="viewerNext" type="button" aria-label="Next product photo" onclick="changeProductPhoto(1)">›</button>
+      <span class="viewer-count" id="viewerCount"></span>
+    </div>
+    <div class="viewer-caption">
+      <h2 id="viewerTitle"></h2>
+      <p id="viewerPhotoNote"></p>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <h2>MISS BERRY IMPORT</h2>
+  <p>📞 +233 59 723 9024</p>
+  <p>🚢 Import from China to Ghana</p>
+  <p>© 2026 Miss Berry Import. All Rights Reserved.</p>
+</footer>
+
+<script>
+const products=[
+ {id:1,name:"HP ProBook Laptop 15.6\" - 8GB RAM / 256GB SSD",price:349,old:599,cat:"laptop",img:"https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=500",rating:"⭐ 4.9 (2.3k sold)"},
+ {id:2,name:"Dell Latitude Laptop - Core i5 / 16GB RAM",price:429,old:699,cat:"laptop",img:"https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=500",rating:"⭐ 4.8 (1.8k sold)"},
+ {id:3,name:"Lenovo ThinkPad Laptop - Fast & Slim",price:299,old:499,cat:"laptop",img:"https://images.unsplash.com/photo-1544731612-de7f96afe55f?w=500",rating:"⭐ 4.7 (1.2k sold)"},
+ {id:4,name:"iPhone 13 - 128GB - Unlocked - Excellent Condition",price:379,old:599,cat:"phone",img:"https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=500",rating:"⭐ 5.0 (3.1k sold)"},
+ {id:5,name:"Samsung Galaxy S23 - 256GB - 5G",price:449,old:699,cat:"phone",img:"https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=500",rating:"⭐ 4.9 (2.7k sold)"},
+ {id:6,name:"iPhone 12 - 64GB - Clean - Fast Delivery",price:279,old:429,cat:"phone",img:"https://images.unsplash.com/photo-1605236453806-6ff36851218e?w=500",rating:"⭐ 4.8 (4k sold)"},
+ {id:7,name:"Wireless Earbuds Pro - Bluetooth - Noise Cancelling",price:19,old:49,cat:"accessory",img:"https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=500",rating:"⭐ 4.8 (9k sold)"},
+ {id:8,name:"Fast Charger 65W + USB-C Cable - Laptop & Phone",price:15,old:35,cat:"accessory",img:"https://images.unsplash.com/photo-1583863788434-e58a36330cf0?w=500",rating:"⭐ 4.7 (6k sold)"},
+ {id:12,name:"Smart Watch - Fitness, Calls, Health Tracker",price:35,old:89,cat:"accessory",img:"https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=500",rating:"⭐ 4.8 (3.4k sold)"},
+ {id:13,name:"Classic Women's Shoulder Bag - Elegant Everyday Style",price:29,old:55,cat:"bag",img:"https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=500",rating:"⭐ 4.9 (1.6k sold)"},
+ {id:14,name:"Luxury Handbag - Spacious Fashion Purse",price:39,old:79,cat:"bag",img:"https://images.unsplash.com/photo-1559563458-527698bf5295?w=500",rating:"⭐ 4.8 (1.2k sold)"},
+ {id:15,name:"Elegant Evening Dress - Classy Women's Outfit",price:49,old:89,cat:"dress",img:"https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=500",rating:"⭐ 4.9 (2.1k sold)"},
+ {id:16,name:"Casual Women's Dress - Comfortable Summer Style",price:35,old:65,cat:"dress",img:"https://images.unsplash.com/photo-1566174053879-31528523f8ae?w=500",rating:"⭐ 4.7 (980 sold)"},
+];
+const heroThemes=[
+  ['#08294f','#1266a4','#21b6d7'],
+  ['#4a1235','#aa286d','#e85a9d'],
+  ['#22104f','#53329b','#8d5be8'],
+  ['#063b3d','#087a78','#32c6a7'],
+  ['#4a1018','#a52637','#ef6a62'],
+  ['#13381b','#357a35','#82be44'],
+  ['#171c50','#3e51a6','#8093f5'],
+  ['#4a200b','#a24a16','#e8882c'],
+  ['#053b5b','#097d9c','#47c0d8'],
+  ['#45144a','#8e2f79','#ce65b0'],
+  ['#073b32','#087a63','#35c391'],
+  ['#4a1329','#94294b','#df5575'],
+  ['#48330a','#a06b13','#dbad38']
+];
+let featuredIndex=0;
+let featuredTimer=null;
+let cart=[];
+let currentCat='all';
+let activeProduct=null;
+let activePhotoIndex=0;
+function render(list){
+  document.getElementById('productGrid').innerHTML=list.map(p=>`
+  <article class="card" id="product-${p.id}">
+    <button class="product-open" type="button" aria-label="View ${p.name}" onclick="openProduct(${p.id})">
+      <img src="${p.img}" alt="">
+      <div class="card-body">
+        <span class="badge">- ${Math.round((1-p.price/p.old)*100)}% OFF</span>
+        <h3>${p.name}</h3>
+        <div class="stars">${p.rating}</div>
+        <div><span class="price">$${p.price}</span><span class="old">$${p.old}</span></div>
+      </div>
+    </button>
+    <div class="card-body" style="padding-top:0">
+      <button class="add" onclick="addToCart(${p.id})">Add to Cart 🛒</button>
+    </div>
+  </article>`).join('');
+}
+function renderFeaturedProduct(){
+  const product=products[featuredIndex];
+  const categories={laptop:'Laptop',phone:'Mobile phone',accessory:'Accessory',bag:'Bag',dress:'Dress'};
+  const copy=document.querySelector('.hero-copy');
+  const image=document.getElementById('heroImage');
+  const [start,middle,end]=heroThemes[featuredIndex%heroThemes.length];
+  const carousel=document.getElementById('featuredCarousel');
+  carousel.style.setProperty('--hero-start',start);
+  carousel.style.setProperty('--hero-middle',middle);
+  carousel.style.setProperty('--hero-end',end);
+  copy.classList.remove('carousel-enter');
+  image.classList.remove('carousel-enter');
+  document.getElementById('heroCategory').innerText='Featured '+(categories[product.cat]||'product');
+  document.getElementById('heroTitle').innerText=product.name;
+  document.getElementById('heroDescription').innerText=product.rating+' · Imported from China to Ghana';
+  document.getElementById('heroPrice').innerHTML='$'+product.price+' <del>$'+product.old+'</del>';
+  image.src=product.img;
+  image.alt=product.name;
+  document.querySelector('.hero-image-button').setAttribute('aria-label','Find '+product.name+' in the store');
+  document.getElementById('carouselCount').innerText=(featuredIndex+1)+' / '+products.length;
+  void copy.offsetWidth;
+  copy.classList.add('carousel-enter');
+  image.classList.add('carousel-enter');
+}
+function openFeaturedProduct(){
+  openProduct(products[featuredIndex].id);
+}
+function goToFeaturedProduct(){
+  const product=products[featuredIndex];
+  document.getElementById('searchInput').value='';
+  filterCat('all',document.querySelector('.cat'));
+  const card=document.getElementById('product-'+product.id);
+  if(!card) throw new Error('Could not find product card for '+product.name);
+  card.classList.add('featured-target');
+  card.scrollIntoView({
+    behavior:window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',
+    block:'center'
+  });
+  card.querySelector('.product-open').focus({preventScroll:true});
+  window.setTimeout(()=>card.classList.remove('featured-target'),2500);
+}
+function addFeaturedToCart(){
+  addToCart(products[featuredIndex].id);
+}
+function changeFeaturedProduct(direction){
+  featuredIndex=(featuredIndex+direction+products.length)%products.length;
+  renderFeaturedProduct();
+  startFeaturedCarousel();
+}
+function startFeaturedCarousel(){
+  if(featuredTimer) clearInterval(featuredTimer);
+  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  featuredTimer=setInterval(()=>{
+    if(document.hidden) return;
+    featuredIndex=(featuredIndex+1)%products.length;
+    renderFeaturedProduct();
+  },5000);
+}
+function getProductPhotos(product){
+  return product.images&&product.images.length ? product.images : [product.img];
+}
+function openProduct(id){
+  activeProduct=products.find(p=>p.id===id);
+  activePhotoIndex=0;
+  if(!activeProduct) return;
+  document.getElementById('productViewer').classList.add('open');
+  document.getElementById('viewerTitle').innerText=activeProduct.name;
+  displayProductPhoto();
+  document.addEventListener('keydown',handleProductViewerKey);
+}
+function displayProductPhoto(){
+  const photos=getProductPhotos(activeProduct);
+  document.getElementById('viewerImage').src=photos[activePhotoIndex];
+  document.getElementById('viewerImage').alt=activeProduct.name+' photo '+(activePhotoIndex+1);
+  document.getElementById('viewerCount').innerText=(activePhotoIndex+1)+' / '+photos.length;
+  document.getElementById('viewerPrev').disabled=photos.length<2;
+  document.getElementById('viewerNext').disabled=photos.length<2;
+  document.getElementById('viewerPhotoNote').innerText=photos.length<2
+    ? 'More product photos can be added to show additional angles.'
+    : 'Swipe or use the arrows to view each product photo.';
+}
+function changeProductPhoto(direction){
+  const photos=getProductPhotos(activeProduct);
+  if(photos.length<2) return;
+  activePhotoIndex=(activePhotoIndex+direction+photos.length)%photos.length;
+  displayProductPhoto();
+}
+function closeProductViewer(event){
+  if(event&&event.target!==document.getElementById('productViewer')) return;
+  document.getElementById('productViewer').classList.remove('open');
+  document.removeEventListener('keydown',handleProductViewerKey);
+  activeProduct=null;
+}
+function handleProductViewerKey(event){
+  if(event.key==='Escape') closeProductViewer();
+  if(event.key==='ArrowRight') changeProductPhoto(1);
+  if(event.key==='ArrowLeft') changeProductPhoto(-1);
+}
+function filterCat(cat,el){
+  currentCat=cat;
+  document.querySelectorAll('.cat').forEach(c=>c.classList.remove('active'));
+  if(el) el.classList.add('active');
+  const filtered = cat==='all' ? products : products.filter(p=>p.cat===cat);
+  render(filtered);
+}
+function searchProducts(){
+  const q=document.getElementById('searchInput').value.toLowerCase();
+  render(products.filter(p=>p.name.toLowerCase().includes(q)));
+}
+function addToCart(id){
+  cart.push(products.find(p=>p.id===id));
+  updateCart();
+  alert('Added to cart! 🛒');
+}
+function updateCart(){
+  document.getElementById('cartCount').innerText=cart.length;
+  let total=cart.reduce((s,p)=>s+p.price,0);
+  document.getElementById('cartTotal').innerText='$'+total;
+  document.getElementById('cartTotalBtn').innerText='$'+total;
+  document.getElementById('cartItems').innerHTML=cart.length?cart.map((p,i)=>`
+    <div class="cart-item"><img src="${p.img}"><div><b>${p.name}</b><br>$${p.price} <span style="color:red;cursor:pointer" onclick="removeItem(${i})">Remove</span></div></div>`).join(''):'<p>Your cart is empty.</p>';
+}
+function removeItem(i){cart.splice(i,1);updateCart();}
+function openCart(){document.getElementById('cartPanel').classList.add('open');}
+function closeCart(){document.getElementById('cartPanel').classList.remove('open');}
+function placeOrder(){
+  if(cart.length===0) return alert('Your cart is empty!');
+  const name=document.getElementById('custName').value||'Customer';
+  const total=cart.reduce((s,p)=>s+p.price,0);
+  if(document.getElementById('paymentMethod').value==='whatsapp'){
+    const phone=document.getElementById('custPhone').value||'Not provided';
+    const address=document.getElementById('custAddress').value||'Not provided';
+    const items=cart.map(p=>`- ${p.name}: $${p.price}`).join('\n');
+    const message=`Hello Miss Berry Import, I would like to place an order.\n\nName: ${name}\nPhone: ${phone}\nDelivery address: ${address}\n\nOrder:\n${items}\n\nTotal: $${total}\nPayment method: WhatsApp`;
+    window.open(`https://wa.me/233597239024?text=${encodeURIComponent(message)}`,'_blank','noopener,noreferrer');
+    return;
+  }
+  alert('Thank you '+name+'! ✅ Your order of $'+total+' has been received. We will call you on WhatsApp to confirm delivery. - Miss Berry Import');
+  cart=[];updateCart();closeCart();
+}
+render(products);
+renderFeaturedProduct();
+startFeaturedCarousel();
+let productSwipeStartX=null;
+document.getElementById('viewerStage').addEventListener('touchstart',event=>{
+  productSwipeStartX=event.changedTouches[0].clientX;
+},{passive:true});
+document.getElementById('viewerStage').addEventListener('touchend',event=>{
+  if(productSwipeStartX===null) return;
+  const distance=event.changedTouches[0].clientX-productSwipeStartX;
+  if(Math.abs(distance)>45) changeProductPhoto(distance<0?1:-1);
+  productSwipeStartX=null;
+},{passive:true});
+</script>
+</body>
+</html>
